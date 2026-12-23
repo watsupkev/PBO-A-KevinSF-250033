@@ -26,6 +26,7 @@ Di Java, semua kode wajib dibungkus di dalam kelas HaloObjek dan tipe data ditul
 
 ### Output
 **Output Program:**
+
 <img src="img/output java.png">
 
 ---
@@ -45,6 +46,7 @@ Di PHP, skrip diawali tag <?php dengan declare(strict_types=1); untuk pengetikan
 
 ### Output
 **Output Program:**
+
 <img src="img/output php.png">
 
 ---
