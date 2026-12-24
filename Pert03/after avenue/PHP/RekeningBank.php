@@ -7,10 +7,11 @@ declare(strict_types=1);
  */
 class RekeningBank
 {
-    // TODO 1: ganti angka ajaib berikut menjadi konstanta bernama.
-    //   bunga tahunan 0.025 · biaya admin 5000 · batas penarikan 5000000
+    public const float bungaTahun = 0.025;
+    public const float biayaAdmin = 5000;
+    public const float tarikSekali = 5000000;
 
-    // TODO 2: deklarasikan properti statis penghitung jumlah rekening.
+    private static int $jumlahRek = 0;
 
     private float $saldo;
 
@@ -24,44 +25,61 @@ class RekeningBank
         private readonly string $pemilik,
         float $saldoAwal = 0,
     ) {
+        if ($this->nomor === ''){
+            throw new InvalidArgumentException("Nomor Rekening tidak boleh kosong");
+        }
+        if ($saldoAwal < 0){
+            throw new InvalidArgumentException("saldo awal tidak boleh negatif");
+        }
         $this->saldo = $saldoAwal;
+        self::$jumlahRek++;
     }
 
-    /**
-     * TODO 5: named constructor — rekening pelajar, saldo awal nol.
-     *         Gunakan `new static()`, BUKAN `new self()`.
-     *         Alasannya ada di modul teori pertemuan 3 (LateBinding.php).
-     */
     public static function rekeningPelajar(string $nomor, string $pemilik): static
     {
-        throw new RuntimeException('TODO 5 belum dikerjakan');
+        return new static($nomor, $pemilik, 0);
     }
 
     public function setor(float $jumlah): void
     {
-        // TODO 6
+        if ($jumlah <= 0){
+            throw new InvalidArgumentException("jumlah setoran harus bernilai positif");
+        }
+        $this->saldo += $jumlah;
     }
 
     public function tarik(float $jumlah): void
     {
-        // TODO 7: tolak <= 0, tolak melebihi saldo, tolak melebihi batas sekali tarik.
+        if ($jumlah <= 0){
+            throw new InvalidArgumentException("jumlah tarik harus bernilai positif");
+        }
+        if ($jumlah > self::tarikSekali) {
+            throw new InvalidArgumentException("Jumlah penarikan melebihi batas sekali transaksi");
+        }
+        if ($jumlah > $this->saldo) {
+            throw new InvalidArgumentException(sprintf(
+                "Saldo tidak mencukupi. Saldo saat ini: %.2f, diminta: %.2f",
+                $this->saldo,
+                $jumlah
+            ));
+        }
+        $this->saldo -= $jumlah;
     }
 
     /** TODO 8 */
     public function potongBiayaAdmin(): void
-    {
-    }
+    { $this->saldo = max (0.0, $this->saldo - self::biayaAdmin); }
 
     /** TODO 9 */
     public static function getJumlahRekening(): int
     {
-        return -1;   // ganti
+        return self::$jumlahRek;
     }
 
     /** TODO 10 */
     public static function bungaSetahun(float $pokok): float
     {
-        return 0;   // ganti
+        return $pokok * self::bungaTahun;
     }
 
     public function getSaldo(): float { return $this->saldo; }
