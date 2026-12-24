@@ -6,8 +6,8 @@
 | **NPM** | 4525210033 |
 | **Kelas** | A |
 | **Mata Kuliah** | Pemrograman Berbasis Objek (PBO) |
-| **Pertemuan** | [13] - [Menelusuri dan Memodifikasi Aplikasi Laravel ] |
-| **Tanggal** | [26-Nov-2026] |
+| **Pertemuan** | [03] - [Menelusuri dan Memodifikasi Aplikasi Laravel ] |
+| **Tanggal** | [17-Sept-2026] |
 
 ---
 
