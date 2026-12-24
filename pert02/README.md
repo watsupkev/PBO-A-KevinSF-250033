@@ -30,10 +30,10 @@ Kelas Main berfungsi sebagai titik masuk utama (public static void main(String[]
 
 **Bukti Eksekusi (Screenshot):**
 * **Before** *(Kondisi awal / Kesalahan kompilasi)*:
-<img src="-" alt="apa yang dilihat?">
+<img src="-" alt="apa yang ditest?">
 
 * **After** *(Kondisi akhir / Eksekusi berhasil)*:
-<img src="-" alt="apa yang dilihat?">
+<img src="-" alt="apa yang ditest?">
 
 ### Output
 **Output Program:**
@@ -61,10 +61,10 @@ Skrip main.php diawali require_once __DIR__ . '/Mahasiswa.php'; dan langsung die
 
 **Bukti Eksekusi (Screenshot):**
 * **Before** *(Kondisi awal / Kesalahan kompilasi)*:
-<img src="-" alt="apa yang dilihat?">
+<img src="-" alt="apa yang ditest?">
 
 * **After** *(Kondisi akhir / Eksekusi berhasil)*:
-<img src="-" alt="apa yang dilihat?">
+<img src="-" alt="apa yang ditest?">
 
 ### Output
 **Output Program:**
