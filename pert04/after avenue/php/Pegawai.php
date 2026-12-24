@@ -13,16 +13,14 @@ abstract class Pegawai
         protected readonly string $nama,
         protected readonly float  $gajiPokok,
     ) {
-        // TODO 1: tolak gaji pokok negatif.
         if ($gajiPokok < 0){
-            throw new IllegalArgumentException('Gaji pokok tidak boleh negatif');
+            throw new InvalidArgumentException('Gaji pokok tidak boleh negatif');
         }
     }
 
-    /** TODO 2: kembalikan gaji pokok apa adanya. */
     public function hitungGaji(): float
     {
-        return $this->gajiPokok;   // ganti
+        return $this->gajiPokok;
     }
 
     abstract public function jenis(): string;
@@ -47,22 +45,16 @@ class PegawaiTetap extends Pegawai
         string $nip, string $nama, float $gajiPokok,
         protected readonly int $masaKerjaTahun,
     ) {
-        // WAJIB. TODO 3 (Langkah 3): hapus sementara baris ini,
-        //         jalankan, salin pesan kesalahannya, lalu kembalikan.
         parent::__construct($nip, $nama, $gajiPokok);
     }
 
-    /**
-     * TODO 4: gaji dasar induk + tunjangan masa kerja.
-     *         Gunakan parent::hitungGaji(), jangan menyalin rumusnya.
-     */
     public function hitungGaji(): float
     {
         $tunjangan = min(
             $this->masaKerjaTahun * self::TUNJANGAN_PER_TAHUN,
             self::TUNJANGAN_MAKSIMUM
         );
-        return parent::hitungGaji() * (1 + $tunjangan);   // ganti
+        return parent::hitungGaji() * (1 + $tunjangan);
     }
 
     public function jenis(): string { return 'TETAP'; }
@@ -82,8 +74,6 @@ class PegawaiKontrak extends Pegawai
     public function getBulanKontrak(): int { return $this->bulanKontrak; }
 }
 
-// TODO Langkah 4: buat kelas Dosen (turunan PegawaiTetap, punya tunjangan fungsional)
-//                 dan PegawaiHarian (gaji per hari kerja) di bawah ini.
 class Dosen extends PegawaiTetap{
     protected const TUNJANGAN_FUNGSIONAL = 0.10;
 

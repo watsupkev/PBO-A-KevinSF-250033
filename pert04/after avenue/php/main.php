@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/Pegawai.php';
 
-// TODO Langkah 4: tambahkan Dosen dan PegawaiHarian setelah kelasnya dibuat.
 $daftar = [
     new PegawaiTetap('198701012010', 'Ani Lestari', 6_000_000, 15),
     new PegawaiKontrak('K-2024-007', 'Budi Santoso', 5_000_000, 12),
