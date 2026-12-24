@@ -6,7 +6,6 @@ public class Segitiga extends BangunDatar {
 
     public Segitiga(double alas, double tinggi, double sisiMiring) {
         super("Segitiga");
-        // TODO 1: tolak sisi <= 0.
         if (alas <= 0 || tinggi <= 0 || sisiMiring <= 0) {
             throw new IllegalArgumentException("Sisi harus lebih besar dari 0");
         }
@@ -15,7 +14,6 @@ public class Segitiga extends BangunDatar {
         this.sisiMiring = sisiMiring;
     }
 
-    // TODO 2: lengkapi luas() dan keliling().
     @Override
     public double luas() { return 0.5 * alas * tinggi; }
 

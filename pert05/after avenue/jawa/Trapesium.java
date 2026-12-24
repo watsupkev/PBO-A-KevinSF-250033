@@ -9,9 +9,9 @@ public class Trapesium extends BangunDatar {
     public Trapesium(double sisiAtas, double sisiBawah, double tinggi, double sisiKiri, double sisiKanan) {
         super("Trapesium");
         // TODO 1: tolak sisi <= 0.
-/*         if (sisiAtas <= 0 || sisiBawah <= 0 || tinggi <= 0 || sisiKiri <= 0 || sisiKanan <= 0) {
+        if (sisiAtas <= 0 || sisiBawah <= 0 || tinggi <= 0 || sisiKiri <= 0 || sisiKanan <= 0) {
             throw new IllegalArgumentException("Sisi dan tinggi harus lebih besar dari 0");
-        }*/
+        }
         this.sisiAtas = sisiAtas;
         this.sisiBawah = sisiBawah;
         this.tinggi = tinggi;

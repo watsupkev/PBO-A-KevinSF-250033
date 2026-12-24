@@ -7,18 +7,13 @@ declare(strict_types=1);
  * Buat hierarki Notifikasi dengan tiga turunan: Email, SMS, WhatsApp.
  * Lalu lengkapi kirimSemua() TANPA satu pun pemeriksaan tipe.
  */
+declare(strict_types=1);
 
-// TODO 1: buat kelas abstrak Notifikasi dengan:
-//         - properti readonly $tujuan
-//         - method abstract kirim(string $pesan): void
-//         - method saluran(): string yang menyebut nama salurannya
 abstract class Notifikasi
 {
-    private string $tujuan;
-
-    public function __construct(string $tujuan)
-    {
-        $this->tujuan = $tujuan;
+    public function __construct(
+        protected readonly string $tujuan,
+    ) {
     }
 
     public function getTujuan(): string
@@ -30,8 +25,6 @@ abstract class Notifikasi
     abstract public function saluran(): string;
 }
 
-// TODO 2: buat tiga turunan: Email, SMS, WhatsApp.
-//         Masing-masing mencetak format pesan yang berbeda.
 class Email extends Notifikasi
 {
     public function saluran(): string
@@ -41,7 +34,7 @@ class Email extends Notifikasi
 
     public function kirim(string $pesan): void
     {
-        echo sprintf("[%s] Mengirim email ke <%s>:\n\"%s\"\n\n", $this->saluran(), $this->getTujuan(), $pesan);
+        echo sprintf("[%s] Mengirim email ke <%s>:\n\"%s\"\n\n", $this->saluran(), $this->tujuan, $pesan);
     }
 }
 
@@ -54,7 +47,7 @@ class SMS extends Notifikasi
 
     public function kirim(string $pesan): void
     {
-        echo sprintf("[%s] SMS terkirim ke nomor %s: %s\n\n", $this->saluran(), $this->getTujuan(), $pesan);
+        echo sprintf("[%s] SMS terkirim ke nomor %s: %s\n\n", $this->saluran(), $this->tujuan, $pesan);
     }
 }
 
@@ -67,17 +60,11 @@ class WhatsApp extends Notifikasi
 
     public function kirim(string $pesan): void
     {
-        echo sprintf("[%s] WA chat ke %s -> %s\n\n", $this->saluran(), $this->getTujuan(), $pesan);
+        echo sprintf("[%s] WA chat ke %s -> %s\n\n", $this->saluran(), $this->tujuan, $pesan);
     }
 }
 
 /**
- * TODO 3: kirim pesan ke seluruh notifikasi dalam daftar.
- *
- * ATURAN: tidak boleh ada instanceof, tidak boleh ada match/switch
- *         atas jenis notifikasi. Kalau Anda merasa membutuhkannya,
- *         berarti hierarki Anda belum benar.
- *
  * @param Notifikasi[] $daftar
  */
 function kirimSemua(array $daftar, string $pesan): void
@@ -86,9 +73,6 @@ function kirimSemua(array $daftar, string $pesan): void
         $notifikasi->kirim($pesan);
     }
 }
-
-// Uji setelah TODO 1-3 selesai:
-header('Content-Type: text/plain');
 
 kirimSemua([
     new Email('kevinsf@univpancasila.ac.id'),

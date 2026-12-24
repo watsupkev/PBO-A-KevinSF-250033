@@ -30,7 +30,6 @@ class Lingkaran extends BangunDatar
     {
         parent::__construct('Lingkaran');
 
-        // TODO 1: tolak jari-jari <= 0.
         if ($jariJari <= 0) {
             throw new InvalidArgumentException("Jari-jari harus lebih besar dari 0.");
         }
@@ -38,7 +37,6 @@ class Lingkaran extends BangunDatar
         $this->jariJari = $jariJari;
     }
 
-    // TODO 2: lengkapi. Gunakan M_PI, bukan 3.14. child 1
     public function luas(): float
     {
         return M_PI * ($this->jariJari ** 2);
@@ -60,7 +58,6 @@ class Persegi extends BangunDatar
     {
         parent::__construct('Persegi');
 
-        // TODO 1: tolak sisi <= 0.
         if ($sisi <= 0) {
             throw new InvalidArgumentException("Panjang sisi harus lebih besar dari 0.");
         }
@@ -68,7 +65,6 @@ class Persegi extends BangunDatar
         $this->sisi = $sisi;
     }
 
-    // TODO 2: lengkapi. child 2
     public function luas(): float
     {
         return $this->sisi * $this->sisi;
@@ -82,8 +78,6 @@ class Persegi extends BangunDatar
     public function getSisi(): float { return $this->sisi; }
 }
 
-// TODO Langkah 2: buat kelas Segitiga (tiga sisi, rumus Heron).
-//                 Tolak konstruksi bila ketiga sisi tidak membentuk segitiga.
 class Segitiga extends BangunDatar
 {
     private float $a;
@@ -111,8 +105,6 @@ class Segitiga extends BangunDatar
     // child 3
     public function luas(): float
     {
-        // Rumus Heron: s = (a + b + c) / 2
-        // Luas = sqrt(s * (s - a) * (s - b) * (s - c))
         $s = $this->keliling() / 2;
         return sqrt($s * ($s - $this->a) * ($s - $this->b) * ($s - $this->c));
     }
@@ -127,7 +119,6 @@ class Segitiga extends BangunDatar
     public function getC(): float { return $this->c; }
 }
 
-// TODO Langkah 4: buat kelas Trapesium.
 class Trapesium extends BangunDatar
 {
     private float $sisiSejajarA;

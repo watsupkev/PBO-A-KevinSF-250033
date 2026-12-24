@@ -7,12 +7,9 @@
 public class Main {
     public static void main(String[] args) {
 
-        // Upcasting: variabel bertipe induk, objek bertipe turunan.
         BangunDatar[] daftar = {
             new Lingkaran(7),
             new Persegi(5),
-            // TODO Langkah 2: tambahkan new Segitiga(3, 4, 5) setelah kelasnya dibuat.
-            // TODO Langkah 4: tambahkan Trapesium setelah kelasnya dibuat.
             new Segitiga(3, 4, 5),
             new Trapesium(1, 2, 1, 4,9)
         };

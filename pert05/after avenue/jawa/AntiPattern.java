@@ -16,7 +16,6 @@ public class AntiPattern {
     record PersegiData(double sisi) {}
     record SegitigaData(double alas, double tinggi) {}
 
-    /** Setiap bangun datar baru memaksa method ini disunting. */
     static double hitungLuas(Object bangun) {
         if (bangun instanceof LingkaranData l) {
             return Math.PI * l.r() * l.r();
