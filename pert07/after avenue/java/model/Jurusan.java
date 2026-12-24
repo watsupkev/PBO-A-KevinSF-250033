@@ -21,10 +21,6 @@ public class Jurusan {
         this.nama = nama;
     }
 
-    /**
-     * TODO 1: terima objek Mahasiswa dari luar — inilah tanda agregasi.
-     *         Tolak null, dan jangan menambahkan yang sudah terdaftar.
-     */
     public void daftarkan(Mahasiswa m) {
         Objects.requireNonNull(m, "Mahasiswa tidak boleh null.");
         for (Mahasiswa existing : mahasiswa){
@@ -35,15 +31,13 @@ public class Jurusan {
         mahasiswa.add(m);
     }
 
-    /** TODO 2: lepaskan dari jurusan ini. Objeknya TETAP HIDUP di luar sana. */
     public void keluarkan(Mahasiswa m) {
         if (m == null) return;
         mahasiswa.removeIf(existing -> existing.getNim().equals(m.getNim()));
     }
 
-    /** TODO 3: kembalikan salinan tak-berubah. */
     public List<Mahasiswa> getMahasiswa() {
-        return List.copyOf(mahasiswa);   // ganti
+        return List.copyOf(mahasiswa);
     }
 
     public String getNama() { return nama; }
@@ -53,7 +47,6 @@ public class Jurusan {
         return String.format("%s - %s (%d mahasiswa)", kode, nama, mahasiswa.size());
     }
 
-    /** Constructor PUBLIK — bisa dibuat di luar. Bandingkan dengan Buku.Bab. */
     public static final class Mahasiswa {
         private final String nim;
         private final String nama;

@@ -22,7 +22,6 @@ public class Buku {
     private final List<Bab> bab = new ArrayList<>();
 
     public Buku(String nomorInduk, String judul, String penulis, int jumlahEksemplar) {
-        // TODO 1: tolak jumlah eksemplar negatif.
         if(jumlahEksemplar<0){
             throw new IllegalArgumentException("Jumlah eksemplar tidak boleh negatif.");
         }
@@ -32,28 +31,16 @@ public class Buku {
         this.jumlahEksemplar = jumlahEksemplar;
     }
 
-    /**
-     * TODO 2: satu-satunya cara Bab lahir.
-     *         Perhatikan: parameternya nomor dan judul, BUKAN objek Bab.
-     *         Kalau Anda menerima objek Bab dari luar, ini menjadi agregasi.
-     */
     public void tambahBab(int nomor, String judulBab) {
         this.bab.add(new Bab(nomor,judulBab));
     }
 
-    /**
-     * TODO 3: kembalikan salinan yang tidak bisa diubah.
-     *         Petunjuk: List.copyOf(...)
-     *         Coba dulu mengembalikan `bab` apa adanya, jalankan bukti-relasi.md
-     *         percobaan 1, lalu perbaiki. Rasakan bedanya.
-     */
     public List<Bab> getBab() {
-        return List.copyOf(bab);   // ganti
+        return List.copyOf(bab);
     }
 
     public boolean tersedia() { return jumlahEksemplar > 0; }
 
-    /** TODO 4: kurangi stok; tolak bila sudah nol. */
     public void kurangiStok() {
         if(!tersedia()){
             throw new IllegalStateException("Stok buku habis.");
@@ -73,10 +60,6 @@ public class Buku {
                 judul, penulis, jumlahEksemplar, bab.size());
     }
 
-    /**
-     * Bab adalah BAGIAN dari Buku — kelasnya bersarang untuk menegaskan itu,
-     * dan constructor-nya privat agar hanya Buku yang boleh membuatnya.
-     */
     public static final class Bab {
         private final int nomor;
         private final String judul;
