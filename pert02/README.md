@@ -28,12 +28,12 @@ Kelas Mahasiswa menerapkan enkapsulasi dengan menyimpan nim dan nama sebagai pri
 **Penjelasan Kode:**
 Kelas Main berfungsi sebagai titik masuk utama (public static void main(String[] args)) untuk menguji Mahasiswa. Program membuat array objek Mahasiswa[] untuk menampilkan rekap nilai dengan perulangan for-each, lalu menggunakan blok try-catch (IllegalArgumentException e) untuk membuktikan bahwa objek berhasil menolak data yang tidak valid (nilai 150 dan NIM kosong).
 
-**Bukti Eksekusi (Screenshot):**
+<!-- **Bukti Eksekusi (Screenshot):**
 * **Before** *(Kondisi awal / Kesalahan kompilasi)*:
 <img src="-" alt="apa yang ditest?">
 
 * **After** *(Kondisi akhir / Eksekusi berhasil)*:
-<img src="-" alt="apa yang ditest?">
+<img src="-" alt="apa yang ditest?"> -->
 
 ### Output
 **Output Program:**
@@ -59,12 +59,12 @@ Kelas Mahasiswa menerapkan enkapsulasi dengan fitur constructor property promoti
 **Penjelasan Kode:**
 Skrip main.php diawali require_once __DIR__ . '/Mahasiswa.php'; dan langsung dieksekusi di luar kelas tanpa membutuhkan method main. Program menyimpan objek Mahasiswa di dalam array $kelas, mencetak rekap nilai dengan perulangan foreach dan echo, lalu menggunakan blok try-catch (InvalidArgumentException $e) untuk menangkap error saat objek diberi data tidak valid (nilai 150 dan NIM kosong).
 
-**Bukti Eksekusi (Screenshot):**
+<!-- **Bukti Eksekusi (Screenshot):**
 * **Before** *(Kondisi awal / Kesalahan kompilasi)*:
 <img src="-" alt="apa yang ditest?">
 
 * **After** *(Kondisi akhir / Eksekusi berhasil)*:
-<img src="-" alt="apa yang ditest?">
+<img src="-" alt="apa yang ditest?"> -->
 
 ### Output
 **Output Program:**
