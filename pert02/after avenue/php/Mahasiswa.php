@@ -22,7 +22,7 @@ class Mahasiswa
         private float $nilaiUas,
     ) {
         if (trim($this->nim) === ''){
-            throw new InvalidArgumentException("ambatukam");
+            throw new InvalidArgumentException("NIM tidak boleh kosong");
         }
 
         self::pastikanNilaiSah("Tugas", $this->nilaiTugas);
