@@ -10,7 +10,7 @@ import java.util.Locale;
  */
 public final class Format {
 
-    private static final Locale LOCALE_ID = Locale.of("id", "ID");
+    private static final Locale LOCALE_ID = new Locale("id", "ID");
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd MMMM yyyy", LOCALE_ID);
 
     private Format() {
