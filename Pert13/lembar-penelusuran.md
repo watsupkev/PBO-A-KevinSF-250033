@@ -1,4 +1,4 @@
-# Lembar Penelusuran — Laravel 13
+# Lembar Penelusuran — Laravel 12
 
 Nama / NIM: Kevin Samuel Fernatyanan / 4525210033  
 Proyek yang ditelusuri: `Pert13/project-laravel/` (Laravel 12 + kelas Pertemuan 12 di `app/Repositories/` & `app/Denda/`)
